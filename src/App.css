@@ -1,0 +1,206 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --red: #e53935;
+  --red-dark: #b71c1c;
+  --cream: #f5f1e9;
+  --white: #ffffff;
+  --black: #171717;
+  --grey: #777777;
+  --line: 2px solid var(--red);
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+
+  --container: 1200px;
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.App,
+.container {
+  max-width: var(--container);
+  margin: auto;
+  padding: 24px;
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  border-bottom: var(--line);
+  padding-bottom: 18px;
+  margin: 20px 0 30px;
+}
+
+/* search time. find that pokemon. */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  width: 100%;
+  margin: 24px 0;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+.search-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--black);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: var(--grey);
+}
+
+.clear-btn {
+  border: none;
+  background: none;
+  color: var(--red);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.clear-btn:hover {
+  color: var(--black);
+}
+
+/* the pokemon parade begins */
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.card {
+  position: relative;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--red);
+}
+
+.card h3 {
+  margin: 0 0 14px;
+  color: var(--black);
+  font-size: 19px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.card img {
+  width: 130px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: var(--transition);
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.no-results {
+  text-align: center;
+  color: var(--grey);
+  margin-top: 40px;
+  font-weight: 600;
+}
+
+/* loading... the pokeball is doing its thing */
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 20px;
+}
+
+.pokeball {
+  width: 60px;
+  animation: bounce 0.8s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-40px) rotate(-180deg);
+  }
+  80% {
+    transform: translateY(-10px) rotate(-320deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .App,
+  .container {
+    padding: 16px;
+  }
+
+  .card-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card img {
+    width: 100px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,241 @@
+
+.pokeinfo {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+}
+
+.poke-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid #e53935;
+  border-bottom: 2px solid #e53935;
+  margin-bottom: 32px;
+}
+
+.poke-artwork {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 30px;
+  border-right: 2px solid #e53935;
+}
+
+.poke-artwork img {
+  width: 230px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.poke-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.poke-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+}
+
+.poke-genus {
+  color: #e53935;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.poke-intro h1 {
+  margin: 5px 0 15px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-transform: capitalize;
+}
+
+.poke-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.poke-types span {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.poke-flavor {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+  font-style: italic;
+}
+
+.poke-section {
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1.5px solid #e53935;
+}
+
+.poke-section h3 {
+  margin-bottom: 18px;
+  color: #e53935;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.quick-stats,
+.poke-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.poke-info-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.info-card {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #171717;
+  border-radius: 6px;
+}
+
+.info-card p {
+  margin: 0 0 8px;
+  color: #e53935;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.info-card strong {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.poke-abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.poke-abilities span {
+  padding: 9px 16px;
+  background: #e53935;
+  color: white;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.poke-abilities .hidden-ability {
+  background: #171717;
+}
+
+.poke-abilities small {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-name {
+  width: 100px;
+  font-size: 12px;
+  color: #777;
+  text-transform: capitalize;
+}
+
+.stat-row strong {
+  width: 30px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.stat-track {
+  flex: 1;
+  height: 9px;
+  background: #dedbd4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.stat-total {
+  text-align: right;
+  color: #e53935;
+  font-size: 14px;
+}
+
+.poke-error {
+  padding: 20px;
+  color: #e53935;
+}
+
+@media (max-width: 650px) {
+  .pokeinfo {
+    padding: 16px;
+  }
+
+  .poke-header {
+    grid-template-columns: 1fr;
+  }
+
+  .poke-artwork {
+    min-height: 230px;
+    border-right: none;
+    border-bottom: 2px solid #e53935;
+  }
+
+  .poke-artwork img {
+    width: 180px;
+  }
+
+  .poke-intro {
+    padding: 20px;
+  }
+
+  .quick-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .poke-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .info-card {
+    padding: 12px;
+  }
+
+  .stat-name {
+    width: 75px;
+    font-size: 11px;
+  }
+}
