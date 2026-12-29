@@ -1,28 +1,28 @@
 
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import pokeball from "../assets/pokeball-png-45330.png";
 import "./PokeInfo.css";
 
 const TYPE_COLORS = {
-  grass:    { bg: "#C0DD97", text: "#27500A" },
-  poison:   { bg: "#CECBF6", text: "#3C3489" },
-  fire:     { bg: "#F5C4B3", text: "#712B13" },
-  water:    { bg: "#B5D4F4", text: "#0C447C" },
+  grass: { bg: "#C0DD97", text: "#27500A" },
+  poison: { bg: "#CECBF6", text: "#3C3489" },
+  fire: { bg: "#F5C4B3", text: "#712B13" },
+  water: { bg: "#B5D4F4", text: "#0C447C" },
   electric: { bg: "#FAC775", text: "#633806" },
-  psychic:  { bg: "#F4C0D1", text: "#72243E" },
-  ice:      { bg: "#B5D4F4", text: "#0C447C" },
-  dragon:   { bg: "#AFA9EC", text: "#3C3489" },
-  dark:     { bg: "#B4B2A9", text: "#2C2C2A" },
-  fairy:    { bg: "#F4C0D1", text: "#4B1528" },
+  psychic: { bg: "#F4C0D1", text: "#72243E" },
+  ice: { bg: "#B5D4F4", text: "#0C447C" },
+  dragon: { bg: "#AFA9EC", text: "#3C3489" },
+  dark: { bg: "#B4B2A9", text: "#2C2C2A" },
+  fairy: { bg: "#F4C0D1", text: "#4B1528" },
   fighting: { bg: "#F5C4B3", text: "#4A1B0C" },
-  rock:     { bg: "#D3D1C7", text: "#444441" },
-  ground:   { bg: "#FAC775", text: "#412402" },
-  ghost:    { bg: "#CECBF6", text: "#26215C" },
-  bug:      { bg: "#C0DD97", text: "#173404" },
-  steel:    { bg: "#D3D1C7", text: "#2C2C2A" },
-  normal:   { bg: "#D3D1C7", text: "#444441" },
-  flying:   { bg: "#B5D4F4", text: "#042C53" },
+  rock: { bg: "#D3D1C7", text: "#444441" },
+  ground: { bg: "#FAC775", text: "#412402" },
+  ghost: { bg: "#CECBF6", text: "#26215C" },
+  bug: { bg: "#C0DD97", text: "#173404" },
+  steel: { bg: "#D3D1C7", text: "#2C2C2A" },
+  normal: { bg: "#D3D1C7", text: "#444441" },
+  flying: { bg: "#B5D4F4", text: "#042C53" }
 };
 
 const STAT_COLORS = [
@@ -49,6 +49,7 @@ function Loader() {
 
 const Pokeinfo = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [pokemon, setPokemon] = useState(null);
   const [species, setSpecies] = useState(null);
@@ -91,7 +92,18 @@ const Pokeinfo = () => {
   if (loading) return <Loader />;
 
   if (error) {
-    return <p className="poke-error">Error: {error}</p>;
+    return (
+      <div className="pokeinfo">
+        <button
+          className="poke-back"
+          onClick={() => navigate("/")}
+        >
+          ← Back to Pokédex
+        </button>
+
+        <p className="poke-error">Error: {error}</p>
+      </div>
+    );
   }
 
   if (!pokemon || !species) return null;
@@ -122,6 +134,13 @@ const Pokeinfo = () => {
   return (
     <div className="pokeinfo">
 
+      <button
+        className="poke-back"
+        onClick={() => navigate("/")}
+      >
+        ← Back to Pokédex
+      </button>
+
       <div className="poke-header">
 
         <div
@@ -132,7 +151,10 @@ const Pokeinfo = () => {
             #{String(pokemon.id).padStart(3, "0")}
           </span>
 
-          <img src={artwork} alt={pokemon.name} />
+          <img
+            src={artwork}
+            alt={pokemon.name}
+          />
         </div>
 
         <div className="poke-intro">
@@ -144,17 +166,22 @@ const Pokeinfo = () => {
           <h1>{pokemon.name}</h1>
 
           <div className="poke-types">
-            {pokemon.types.map(({ type }) => (
-              <span
-                key={type.name}
-                style={{
-                  background: theme.bg,
-                  color: theme.text
-                }}
-              >
-                {type.name}
-              </span>
-            ))}
+            {pokemon.types.map(({ type }) => {
+              const typeTheme =
+                TYPE_COLORS[type.name] ?? TYPE_COLORS.normal;
+
+              return (
+                <span
+                  key={type.name}
+                  style={{
+                    background: typeTheme.bg,
+                    color: typeTheme.text
+                  }}
+                >
+                  {type.name}
+                </span>
+              );
+            })}
           </div>
 
           <p className="poke-flavor">
